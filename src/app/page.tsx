@@ -7,12 +7,19 @@ import EducationSection from '@/components/EducationSection';
 import CertificationsSection from '@/components/CertificationsSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
+import { getHomePageSchemaGraph, serializeJsonLd } from '@/lib/structured-data';
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(getHomePageSchemaGraph()),
+        }}
+      />
       <Navbar />
-      <main>
+      <main id="main-content">
         <HeroSection />
         <AboutSection />
         <ExperienceSection />

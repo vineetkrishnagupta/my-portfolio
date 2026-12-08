@@ -1,39 +1,34 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { PROJECTS, SITE_URL } from '@/data/portfolio';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://vineet-krishna-gupta.vercel.app';
+  const lastModified = new Date();
+
+  const projectRoutes: MetadataRoute.Sitemap = PROJECTS.map((project) => ({
+    url: `${SITE_URL}/projects/${project.slug}`,
+    lastModified,
+    changeFrequency: 'monthly',
+    priority: 0.85,
+    images: [`${SITE_URL}/projects/${project.slug}/opengraph-image`],
+  }));
 
   return [
     {
-      url: baseUrl,
-      lastModified: new Date(),
+      url: SITE_URL,
+      lastModified,
       changeFrequency: 'weekly',
       priority: 1,
+      images: [
+        `${SITE_URL}/opengraph-image`,
+        `${SITE_URL}/profile-imgs.png`,
+      ],
     },
     {
-      url: `${baseUrl}/#about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/#projects`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/projects`,
+      lastModified,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
-    {
-      url: `${baseUrl}/#experience`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/#contact`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
+    ...projectRoutes,
   ];
 }
-

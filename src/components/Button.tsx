@@ -1,4 +1,4 @@
-import React, { ButtonHTMLAttributes } from 'react';
+import React, { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react';
 import Link from 'next/link';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -6,6 +6,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   href?: string;
   className?: string;
   children: React.ReactNode;
+  ariaLabel?: AnchorHTMLAttributes<HTMLAnchorElement>['aria-label'];
 }
 
 export default function Button({
@@ -13,29 +14,43 @@ export default function Button({
   href,
   className = '',
   children,
+  ariaLabel,
+  style,
   ...props
 }: ButtonProps) {
   const baseClass = `btn btn-${variant} ${className}`;
 
   if (href) {
-    // If it's an external link
-    if (href.startsWith('http') || href.startsWith('mailto')) {
+    if (href.startsWith('http')) {
       return (
-        <a href={href} className={baseClass} target="_blank" rel="noopener noreferrer">
+        <a
+          href={href}
+          className={baseClass}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={ariaLabel}
+          style={style}
+        >
           {children}
         </a>
       );
     }
-    // Internal link
+    if (href.startsWith('mailto:') || href.startsWith('tel:')) {
+      return (
+        <a href={href} className={baseClass} aria-label={ariaLabel} style={style}>
+          {children}
+        </a>
+      );
+    }
     return (
-      <Link href={href} className={baseClass}>
+      <Link href={href} className={baseClass} aria-label={ariaLabel} style={style}>
         {children}
       </Link>
     );
   }
 
   return (
-    <button className={baseClass} {...props}>
+    <button className={baseClass} aria-label={ariaLabel} style={style} {...props}>
       {children}
     </button>
   );

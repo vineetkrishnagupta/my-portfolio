@@ -57,11 +57,25 @@
   100% { transform: scale(2.5); opacity: 0; }
 }
 
-.title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  line-height: 1.1;
-  font-weight: 800;
+.heading {
+  display: flex;
+  flex-direction: column;
   margin-bottom: 1.5rem;
+}
+
+.roleTitle {
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  font-weight: 700;
+  color: var(--foreground);
+  margin-top: 0.35rem;
+  opacity: 0.92;
+}
+
+.title {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.25;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
   color: var(--foreground);
   letter-spacing: -0.02em;
 }
@@ -226,8 +240,13 @@
 
   .badge { margin-bottom: 1.5rem; }
   
+  .heading {
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+
   .title {
-    font-size: clamp(1.8rem, 8vw, 2.5rem);
+    font-size: clamp(1.35rem, 5.5vw, 1.85rem);
     margin-bottom: 1rem;
     max-width: 100%;
   }

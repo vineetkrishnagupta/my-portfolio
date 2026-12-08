@@ -1,106 +1,96 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Background from "@/components/Background";
+import { PERSON, SITE_URL } from "@/data/portfolio";
+import { getRootSchemaGraph, serializeJsonLd } from "@/lib/structured-data";
 
 const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-heading",
+  display: "swap",
 });
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-body",
+  display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#030712" },
+  ],
+};
+
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://vineet-krishna-gupta.vercel.app'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Vineet Krishna Gupta | Full Stack Developer",
-    template: "%s | Vineet Krishna Gupta"
+    default: `${PERSON.name} | Full Stack React & Node.js Developer`,
+    template: `%s | ${PERSON.name}`,
   },
-  description: "Vineet Krishna Gupta is a Full Stack Developer with 3+ years of experience building fast, scalable web & mobile apps using React.js, Node.js, Next.js, and Supabase. Based in Agra, India — open to new opportunities.",
+  description: PERSON.summary,
+  applicationName: `${PERSON.name} Portfolio`,
+  referrer: "origin-when-cross-origin",
   keywords: [
     "Vineet Krishna Gupta",
     "Full Stack Developer",
-    "React Developer",
-    "Node.js Developer",
+    "React.js Developer",
     "Next.js Developer",
-    "Web Developer India",
-    "Software Engineer Agra",
-    "Portfolio",
-    "JavaScript Developer",
+    "Node.js Developer",
+    "TypeScript Developer",
     "Supabase Developer",
+    "Full Stack Developer Agra",
+    "Software Engineer India",
+    "JavaScript Developer",
+    "Restaurant POS Developer",
     "Vyqda Technologies",
   ],
-  authors: [{ name: "Vineet Krishna Gupta", url: "https://vineet-krishna-gupta.vercel.app" }],
-  creator: "Vineet Krishna Gupta",
+  authors: [{ name: PERSON.name, url: SITE_URL }],
+  creator: PERSON.name,
+  publisher: PERSON.name,
+  category: "technology",
   robots: {
     index: true,
     follow: true,
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   openGraph: {
-    title: "Vineet Krishna Gupta | Full Stack Developer",
-    description: "Full Stack Developer with 3+ years experience in React.js, Node.js, Next.js & Supabase. Explore my projects and work.",
-    url: "https://vineet-krishna-gupta.vercel.app",
-    siteName: "Vineet Krishna Gupta Portfolio",
-    images: [
-      {
-        url: "/profile-imgs.png",
-        width: 400,
-        height: 500,
-        alt: "Vineet Krishna Gupta — Full Stack Developer",
-      },
-    ],
+    title: `${PERSON.name} | Full Stack React & Node.js Developer`,
+    description: PERSON.summary,
+    url: "/",
+    siteName: `${PERSON.name} Portfolio`,
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vineet Krishna Gupta | Full Stack Developer",
-    description: "Full Stack Developer with 3+ years experience in React.js, Node.js, Next.js & Supabase.",
-    images: ["/profile-imgs.png"],
+    title: `${PERSON.name} | Full Stack React & Node.js Developer`,
+    description: PERSON.summary,
   },
   alternates: {
-    canonical: "https://vineet-krishna-gupta.vercel.app",
+    canonical: "/",
   },
-  // TODO: After verifying in Google Search Console, add your verification code here:
-  // verification: {
-  //   google: 'YOUR_GOOGLE_VERIFICATION_CODE',
-  // },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Vineet Krishna Gupta",
-  url: "https://vineet-krishna-gupta.vercel.app",
-  image: "https://vineet-krishna-gupta.vercel.app/profile-imgs.png",
-  jobTitle: "Full Stack Developer",
-  worksFor: {
-    "@type": "Organization",
-    name: "Vyqda Technologies"
-  },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Agra",
-    addressRegion: "Uttar Pradesh",
-    addressCountry: "IN"
-  },
-  knowsAbout: ["React.js", "Node.js", "Next.js", "JavaScript", "TypeScript", "Supabase", "Full Stack Development"],
-  // TODO: Replace with your actual GitHub and LinkedIn profile URLs
-  sameAs: [
-    "https://github.com/vineetkrishnagupta",
-    "https://linkedin.com/in/vineet-krishna-gupta"
-  ]
+  ...(googleVerification
+    ? {
+        verification: {
+          google: googleVerification,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -113,8 +103,13 @@ export default function RootLayout({
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(getRootSchemaGraph()),
+          }}
         />
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Background />
           {children}
